@@ -48,6 +48,8 @@
   var frame = hero.querySelector('iframe');
   var muteBtn = hero.querySelector('.mute');
   var pauseBtn = hero.querySelector('.pause');
+  var ccBtn = hero.querySelector('.cc');
+  var ccOn = true, ccLang = null;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var RATIO = 16 / 9;
 
@@ -80,6 +82,7 @@
     muteBtn.setAttribute('aria-pressed', muted ? 'false' : 'true');
     pauseBtn.innerHTML = paused ? icons.play : icons.pause;
     pauseBtn.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
+    if (ccBtn) { ccBtn.innerHTML = '<span>CC</span><span class="cc-label">' + (ccOn ? 'Captions on' : 'Captions off') + '</span>'; ccBtn.setAttribute('aria-pressed', ccOn ? 'true' : 'false'); }
   }
   render();
 
@@ -97,6 +100,17 @@
       }
       render();
     });
+    player.getTextTracks().then(function (tr) {
+      if (!tr.length) { if (ccBtn) ccBtn.style.display = 'none'; return; }
+      var pick = tr.filter(function (x) { return x.language.indexOf('en') === 0 && x.language.indexOf('autogen') === -1; })[0] || tr[0];
+      ccLang = pick.language;
+      if (ccOn) player.enableTextTrack(ccLang, pick.kind).catch(function () {});
+      if (ccBtn) ccBtn.addEventListener('click', function () {
+        ccOn = !ccOn;
+        (ccOn ? player.enableTextTrack(ccLang, pick.kind) : player.disableTextTrack()).catch(function () {});
+        render();
+      });
+    }).catch(function () { if (ccBtn) ccBtn.style.display = 'none'; });
     pauseBtn.addEventListener('click', function () {
       if (paused) { player.play().catch(function () {}); } else { player.pause().catch(function () {}); }
     });

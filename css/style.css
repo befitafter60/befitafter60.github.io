@@ -61,6 +61,8 @@ p{margin:0 0 1em;text-wrap:pretty}
 .hero-controls button:hover{background:#fff}
 .hero-controls svg{width:24px;height:24px;flex:none}
 .hero-controls .pause{padding:12px 14px}
+.hero-controls .cc span:first-child{border:2px solid currentColor;border-radius:5px;font-size:13px;padding:0 4px;line-height:1.4}
+@media (max-width:767px){.hero-controls .cc-label{display:none}}
 @media (max-width:767px){
   .hero-video{height:68svh;height:68vh;min-height:380px}
   @supports (height:1svh){.hero-video{height:68svh}}
