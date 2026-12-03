@@ -49,7 +49,7 @@
   var muteBtn = hero.querySelector('.mute');
   var pauseBtn = hero.querySelector('.pause');
   var ccBtn = hero.querySelector('.cc');
-  var ccOn = true, ccLang = null;
+  var ccOn = window.innerWidth >= 768, ccLang = null; // phones crop the sides, which cuts off caption lines
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var RATIO = 16 / 9;
 
