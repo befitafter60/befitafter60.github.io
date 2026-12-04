@@ -206,3 +206,4 @@ dialog.pricing .close{float:right;background:none;border:0;font-size:30px;line-h
   .brand{font-size:21px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.teal .step a{color:var(--teal-dark);font-weight:700;white-space:nowrap}
