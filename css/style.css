@@ -207,3 +207,4 @@ dialog.pricing .close{float:right;background:none;border:0;font-size:30px;line-h
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .teal .step a{color:var(--teal-dark);font-weight:700;white-space:nowrap}
+.tv video::cue{background:rgba(0,0,0,.78);color:#fff;font-family:"Nunito Sans",Arial,sans-serif;font-size:19px;line-height:1.35}
