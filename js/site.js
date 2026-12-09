@@ -133,3 +133,25 @@
   s.onerror = function () { muteBtn.style.display = 'none'; };
   document.head.appendChild(s);
 })();
+
+// ---- Short looping class clip (Fairfield page) ----
+(function () {
+  var on = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+  var off = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg>';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.clip').forEach(function (box) {
+    var v = box.querySelector('video'), b = box.querySelector('.mute');
+    function render() {
+      b.innerHTML = v.muted ? off : on;
+      b.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
+      b.setAttribute('title', v.muted ? 'Turn sound on' : 'Turn sound off');
+      b.setAttribute('aria-pressed', v.muted ? 'false' : 'true');
+      box.classList.toggle('paused', v.paused);
+    }
+    if (reduce) { v.removeAttribute('autoplay'); v.pause(); }
+    v.addEventListener('play', render); v.addEventListener('pause', render); v.addEventListener('volumechange', render);
+    b.addEventListener('click', function (e) { e.stopPropagation(); v.muted = !v.muted; if (!v.muted) { v.volume = 1; v.play(); } });
+    box.addEventListener('click', function (e) { if (e.target.closest('.mute')) return; if (v.paused) v.play(); else v.pause(); });
+    render();
+  });
+})();

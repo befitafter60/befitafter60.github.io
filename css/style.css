@@ -211,3 +211,6 @@ dialog.pricing .close{float:right;background:none;border:0;font-size:30px;line-h
 .teal a.btn{color:#1A1A1A}
 .teal a.btn-light{color:var(--teal-dark)}
 @media (max-width:767px){.tv video::cue{font-size:15px}}
+.clip{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.clip video{width:100%;height:100%;object-fit:cover;display:block}
+.clip.paused .hero-play{display:flex}
