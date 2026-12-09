@@ -215,3 +215,7 @@ dialog.pricing .close{float:right;background:none;border:0;font-size:30px;line-h
 .clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .clip.paused .hero-play{display:flex}
 @media (max-width:767px){.clip{width:100vw;margin-left:calc(50% - 50vw);border-radius:0;aspect-ratio:auto;height:62vh;box-shadow:none}@supports (height:1svh){.clip{height:62svh}}}
+.page-hero{text-align:center}
+.page-hero h1{margin-left:auto;margin-right:auto}
+.page-hero .lead{margin-left:auto;margin-right:auto}
+.page-hero .btn-row,.page-hero .jump{justify-content:center}
