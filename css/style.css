@@ -225,3 +225,6 @@ dialog.pricing .close{float:right;background:none;border:0;font-size:30px;line-h
 @media (min-width:768px){
   .hero-video{height:auto;min-height:0;aspect-ratio:16/9;width:min(calc(100% - 48px),calc((100vh - 170px) * 16 / 9),1400px);margin:24px auto 8px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
 }
+.intro{text-align:center}
+.intro h1,.intro .lead{margin-left:auto;margin-right:auto}
+.intro .btn-row,.intro .trust{justify-content:center}
