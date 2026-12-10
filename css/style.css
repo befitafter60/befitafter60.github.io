@@ -222,3 +222,6 @@ dialog.pricing .close{float:right;background:none;border:0;font-size:30px;line-h
 .tv.portrait .frame{aspect-ratio:9/16}
 .tv.portrait video{object-fit:cover}
 @media (min-width:768px){.tv.portrait{max-width:340px;margin:0 auto;width:100%}}
+@media (min-width:768px){
+  .hero-video{height:auto;min-height:0;aspect-ratio:16/9;width:min(calc(100% - 48px),calc((100vh - 170px) * 16 / 9),1400px);margin:24px auto 8px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+}
