@@ -155,3 +155,12 @@
     render();
   });
 })();
+
+// ---- Silent looping activity videos (About page) ----
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.act-video').forEach(function (v) {
+    if (reduce) { v.removeAttribute('autoplay'); v.pause(); v.setAttribute('controls', ''); return; }
+    v.addEventListener('click', function () { if (v.paused) v.play(); else v.pause(); });
+  });
+})();
