@@ -164,3 +164,10 @@
     v.addEventListener('click', function () { if (v.paused) v.play(); else v.pause(); });
   });
 })();
+
+// ---- Keep Joe's age current (birthday May 4) ----
+(function () {
+  var d = new Date(), a = d.getFullYear() - 1951;
+  if (d.getMonth() < 4 || (d.getMonth() === 4 && d.getDate() < 4)) a--;
+  document.querySelectorAll('.joe-age').forEach(function (el) { el.textContent = a; });
+})();
