@@ -161,7 +161,6 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.act-video').forEach(function (v) {
     if (reduce) { v.removeAttribute('autoplay'); v.pause(); v.setAttribute('controls', ''); return; }
-    v.addEventListener('click', function () { if (v.paused) v.play(); else v.pause(); });
   });
 })();
 
@@ -170,4 +169,48 @@
   var d = new Date(), a = d.getFullYear() - 1951;
   if (d.getMonth() < 4 || (d.getMonth() === 4 && d.getDate() < 4)) a--;
   document.querySelectorAll('.joe-age').forEach(function (el) { el.textContent = a; });
+})();
+
+
+// ---- Tap a gallery tile to view it large; tap again to close ----
+(function () {
+  var tiles = document.querySelectorAll('.act');
+  if (!tiles.length) return;
+  var box = document.createElement('div');
+  box.className = 'lightbox';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', 'Larger view. Tap to close.');
+  box.innerHTML = '<div class="lb-inner"></div><p class="lb-cap"></p><span class="lb-close" aria-hidden="true">&times;</span>';
+  document.body.appendChild(box);
+  var inner = box.querySelector('.lb-inner'), cap = box.querySelector('.lb-cap'), last = null;
+  function open(t) {
+    last = t;
+    var img = t.querySelector('img'), vid = t.querySelector('video');
+    inner.innerHTML = '';
+    if (img) {
+      var big = document.createElement('img');
+      big.src = img.getAttribute('data-full') || img.src; big.alt = img.alt;
+      inner.appendChild(big);
+    } else if (vid) {
+      var v = document.createElement('video');
+      v.src = vid.querySelector('source').src; v.muted = true; v.loop = true; v.autoplay = true;
+      v.setAttribute('playsinline', ''); v.poster = vid.poster;
+      inner.appendChild(v); v.play && v.play().catch(function () {});
+    }
+    cap.textContent = t.querySelector('figcaption').textContent;
+    box.classList.add('open'); document.documentElement.classList.add('lb-lock');
+    box.focus && box.setAttribute('tabindex', '-1'), box.focus();
+  }
+  function close() {
+    box.classList.remove('open'); document.documentElement.classList.remove('lb-lock');
+    inner.innerHTML = '';
+    if (last) last.focus();
+  }
+  tiles.forEach(function (t) {
+    t.addEventListener('click', function () { open(t); });
+    t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(t); } });
+  });
+  box.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
 })();
