@@ -31,6 +31,31 @@
         f.querySelector('.form-status').textContent = 'Preview only: this form will send to Joe once the site is live.';
       });
     });
+  } else {
+    // Live site: send in the background and show the thank-you page within a few seconds
+    document.querySelectorAll('form[data-form]').forEach(function (f) {
+      f.addEventListener('submit', function (e) {
+        var hp = f.querySelector('input[name="_honey"]');
+        if (hp && hp.value) return;            // spam bot: let it go the slow way
+        if (!window.fetch || !window.FormData) return;
+        e.preventDefault();
+        var btn = f.querySelector('button[type="submit"]');
+        if (btn.disabled) return;
+        btn.disabled = true; btn.setAttribute('data-label', btn.textContent); btn.textContent = 'Sending…';
+        var st = f.querySelector('.form-status'); if (st) st.textContent = 'Sending your message…';
+        var next = (f.querySelector('input[name="_next"]') || {}).value || '/thanks.html';
+        var done = false;
+        function go() { if (!done) { done = true; location.href = next; } }
+        function fallback() { if (!done) { done = true; HTMLFormElement.prototype.submit.call(f); } }
+        var url = f.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+        try {
+          fetch(url, { method: 'POST', body: new FormData(f), headers: { 'Accept': 'application/json' }, keepalive: true })
+            .then(function (r) { if (r.ok) go(); else fallback(); })
+            .catch(fallback);
+        } catch (err) { fallback(); return; }
+        setTimeout(go, 3500);                   // the message keeps sending even after the page changes
+      });
+    });
   }
 
   // ---- Testimonial videos: only one plays at a time ----
