@@ -176,7 +176,7 @@
     if (reduce) { v.removeAttribute('autoplay'); v.pause(); }
     v.addEventListener('play', render); v.addEventListener('pause', render); v.addEventListener('volumechange', render);
     b.addEventListener('click', function (e) { e.stopPropagation(); v.muted = !v.muted; if (!v.muted) { v.volume = 1; v.play(); } });
-    box.addEventListener('click', function (e) { if (e.target.closest('.mute')) return; if (v.paused) v.play(); else v.pause(); });
+    box.addEventListener('click', function (e) { if (e.target.closest('.mute')) return; if (v.paused) { v.dataset.user = ''; v.play(); } else { v.dataset.user = 'paused'; v.pause(); } });
     render();
   });
 })();
@@ -240,18 +240,34 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
 })();
 
-// ---- Exercise videos: load and play only when on screen ----
+// ---- Silent looping videos: play whenever on screen (robust for Safari) ----
 (function () {
-  var vids = document.querySelectorAll('video[data-lazy]');
-  if (!vids.length) return;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || !('IntersectionObserver' in window)) { vids.forEach(function (v) { v.setAttribute('controls', ''); }); return; }
+  var lazy = document.querySelectorAll('video[data-lazy]');
+  var loops = document.querySelectorAll('.clip video, video[data-lazy], .act-video');
+  if (reduce) { lazy.forEach(function (v) { v.setAttribute('controls', ''); }); return; }
+  function start(v) {
+    if (v.dataset.user === 'paused') return;
+    v.muted = true; v.setAttribute('muted', ''); v.playsInline = true;
+    if (v.readyState === 0) { v.preload = 'auto'; if (!v.__loaded) { v.__loaded = true; v.load(); } }
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {
+      v.addEventListener('canplay', function () { if (v.__vis) { var q = v.play(); if (q && q.catch) q.catch(function () {}); } }, { once: true });
+    });
+  }
+  if (!('IntersectionObserver' in window)) { loops.forEach(start); return; }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
-      var v = e.target;
-      if (e.isIntersecting) { if (v.preload === 'none') { v.preload = 'auto'; } var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-      else { v.pause(); }
+      var v = e.target; v.__vis = e.isIntersecting;
+      if (e.isIntersecting) start(v); else if (!v.paused) v.pause();
     });
-  }, { rootMargin: '200px 0px', threshold: 0.15 });
-  vids.forEach(function (v) { io.observe(v); });
+  }, { rootMargin: '150px 0px', threshold: 0.05 });
+  loops.forEach(function (v) {
+    io.observe(v);
+    v.addEventListener('canplay', function () { if (v.__vis && v.paused) start(v); });
+  });
+  // Safari sometimes blocks the very first autoplay until the page is touched: retry on first scroll or tap
+  function kick() { loops.forEach(function (v) { if (v.__vis && v.paused) start(v); }); }
+  window.addEventListener('scroll', kick, { passive: true });
+  window.addEventListener('touchstart', kick, { passive: true, once: true });
 })();
