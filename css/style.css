@@ -250,3 +250,16 @@ dialog.pricing .close{float:right;background:none;border:0;font-size:30px;line-h
 .lb-cap{color:#fff;font-weight:600;font-size:18px;text-align:center;margin:14px 8px 0}
 .lb-close{position:absolute;top:10px;right:16px;color:#fff;font-size:40px;line-height:1}
 html.lb-lock{overflow:hidden}
+
+/* Video tiles at the top of a page (show first, then tell) */
+.tile-hero{padding:30px 0 34px}
+.tile-hero h1{margin-bottom:18px}
+.acts-top{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:0 0 10px}
+.acts-top .act figcaption{font-size:16px;padding:8px 6px 10px;line-height:1.25}
+.acts-top .act figcaption .d{display:none}
+.tap-hint{text-align:center;color:var(--muted);font-size:16px;margin:4px 0 16px}
+.tile-hero .offer{margin-bottom:14px}
+.intro-text{padding:36px 0 0}
+.intro-text .lead{font-size:22px;color:var(--muted);margin:0 auto}
+@media (max-width:900px){.acts-top{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
+@media (max-width:767px){.tile-hero{padding:20px 0 26px}.tile-hero h1{font-size:26px;margin-bottom:14px}.acts-top{gap:8px}.acts-top .act{border-radius:10px}.acts-top .act figcaption{font-size:14px;padding:6px 4px 8px}.tap-hint{font-size:14px;margin:2px 0 12px}.intro-text .lead{font-size:19px}}
